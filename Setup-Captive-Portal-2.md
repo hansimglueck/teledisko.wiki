@@ -1,5 +1,7 @@
 From [https://pimylifeup.com/raspberry-pi-captive-portal/](https://pimylifeup.com/raspberry-pi-captive-portal/):
 
+## AP-Mode
+
 1. First run an update on the Raspberry Pi by running the following two commands. (_For now I skipped the upgrade_)
 
 ```
@@ -190,3 +192,104 @@ sudo service dnsmasq start
 ```
 sudo reboot
 ```
+
+## Captive Portal
+
+2. Install packages needed for the captive portal software by running the command below.
+
+The first package is the “git” program that we will use to clone the nodogsplash code and also the “libmicrohttpd-dev” package that contains the code that the nodogsplash code relies on to compile.
+
+```
+sudo apt install git libmicrohttpd-dev build-essential
+```
+
+3. We will be utilizing the software called nodogsplash.
+
+Nodogsplash is a somewhat lightweight captive portal solution that is easily set up and highly configurable.
+
+```
+cd ~
+git clone https://github.com/nodogsplash/nodogsplash.git
+```
+
+4. Compiling and installing the software.
+
+```
+cd ~/nodogsplash
+make
+sudo make install
+```
+
+5. nodogsplash configuration file.
+
+```
+sudo nano /etc/nodogsplash/nodogsplash.conf
+```
+
+6. Add the following information, this tells what interface the nodogsplash software should show up on and what address it should be listening on.
+
+```
+GatewayInterface wlan0
+GatewayAddress 10.11.0.1
+MaxClients 250
+AuthIdleTimeout 480
+```
+
+7. Start up the software.
+
+```
+sudo nodogsplash
+```
+
+8. Now if you connect to your WiFi hotspot, you should be greeted by the captive portal as shown in the screenshot below.
+
+Clicking the splash image in the middle will allow you to browse the internet, but until then the captive portal will be continually shown.
+Raspberry Pi Captive Portal
+
+9. Now that we have confirmed that the captive portal is working and the splash page is being displayed, we should now make nodogsplash startup on launch.
+
+We can achieve this by modifying the rc.local file.
+
+Run the following command on your Raspberry Pi to begin editing the file:
+
+```
+sudo nano /etc/rc.local
+```
+
+Within this file find and add the following line, this makes nodogsplash be called when the Raspberry Pi boots up.
+
+Find:
+
+```
+exit 0
+```
+
+Add above:
+
+```
+nodogsplash
+```
+
+10. You should now hopefully have a fully operational wireless access point with a fully working captive portal.
+
+If you want to change what the default captive portal looks like, you can edit it by modifying the file located at “/etc/nodogsplash/htdocs/splash.html“.
+
+To easily modify this file you can utilize the following command to begin editing the file from within your Raspberry Pi’s terminal.
+
+sudo nano /etc/nodogsplash/htdocs/splash.html
+[Copy](https://pimylifeup.com/raspberry-pi-captive-portal/#copy)
+
+This file will explain the variables that are automatically available in the file, also take note of the <a link, as this shows what is needs to happen to authenticate your client on the default configuration.
+
+11. You can also further customize Nodogsplash by modifying the configuration file that we added to our Gateway Interface.
+
+You can find documentation on this by going to [Nodogsplash’s documentation website](http://nodogsplash.readthedocs.io/en/latest/customize.html).
+
+You can modify the configuration file by using the following command on your Raspberry Pi.
+
+sudo nano /etc/nodogsplash/nodogsplash.conf
+[Copy](https://pimylifeup.com/raspberry-pi-captive-portal/#copy)
+
+Hopefully, by now, you have a fully operational Raspberry Pi Captive Portal that is presenting itself to all traffic through your Wireless Access Point.
+
+If you have any problems or improvements, then feel free to leave feedback by dropping a comment below.
