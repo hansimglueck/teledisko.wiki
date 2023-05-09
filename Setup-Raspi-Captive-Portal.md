@@ -89,8 +89,8 @@ sudo systemctl enable dnsmasq
 10. Konfigurieren Sie Ihren Access Point, um auf Ihre Captive Portal-Webseite umzuleiten, indem Sie die folgenden Befehle ausführen:
 
 ```
-sudo iptables -t nat -A PREROUTING -i wlan0 -p tcp --dport 80 -j DNAT --to-destination 10.11.0.2:5000
-sudo iptables -t nat -A PREROUTING -i wlan0 -p tcp --dport 443 -j DNAT --to-destination 10.11.0.2:5000
+sudo iptables -t nat -A PREROUTING -i wlan0 -p tcp --dport 80 -j DNAT --to-destination 10.11.0.1:5000
+sudo iptables -t nat -A PREROUTING -i wlan0 -p tcp --dport 443 -j DNAT --to-destination 10.11.0.1:5000
 sudo sh -c "iptables-save > /etc/iptables.ipv4.nat"
 ```
 
