@@ -94,26 +94,27 @@ sudo nano /etc/hostapd/hostapd.conf
 Write out the following lines, these basically set up how we want to interact with the wlan device. 
 
 ```
+# WLAN-Router-Betrieb
+
+# Schnittstelle und Treiber
 interface=wlan0
-driver=nl80211
+#driver=nl80211
 
+# WLAN-Konfiguration
+ssid=WLANrouter
+channel=1
 hw_mode=g
-channel=6
 ieee80211n=1
-wmm_enabled=0
-macaddr_acl=0
-ignore_broadcast_ssid=0
+ieee80211d=1
+country_code=DE
+wmm_enabled=1
 
+# WLAN-Verschlüsselung
 auth_algs=1
 wpa=2
 wpa_key_mgmt=WPA-PSK
-wpa_pairwise=TKIP
 rsn_pairwise=CCMP
-
-# This is the name of the network
-ssid=ElixyrDisco
-# The network passphrase
-wpa_passphrase=rauch3nT*tet
+wpa_passphrase=testtest
 ```
 
 secure the file:
