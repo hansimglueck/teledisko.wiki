@@ -1,4 +1,59 @@
+===============================================================================
 
+              Elo Touchscreen Linux Driver - Multi Touch (MT) USB
+
+   Intel i686 (32 bit) or AMD64/Intel (64 bit) or ARMv7l (32 bit) or ARMv8 (64 bit)
+
+              Installation/Calibration/Uninstallation Instructions
+
+--------------------------------------------------------------------------------
+
+                                 Version 4.3.0 
+                               November 04, 2022
+                              Elo Touch Solutions
+
+================================================================================
+
+Elo Linux MT USB Driver package contains userspace Linux drivers designed for 
+Linux kernel 5.x, 4.x, 3.x, video alignment utility and control panel utilities 
+for Elo touchmonitors. This driver requires the presence of libusb-1.0 shared 
+library and uinput kernel module on the target system for its operation.The 
+standard driver supports a single and multiple touchscreens setup.
+
+
+This readme file is organized as follows:
+
+  1. Supported Touchmonitors and Elo Touchscreen Controllers
+  2. System Requirements
+  3. Installing the Elo Touchscreen USB Driver
+  4. USB Driver Commandline Options and Usage
+  5. Calibrating the Touchscreen
+  6. Accessing the Control Panel
+  7. Uninstalling the Elo Touchscreen USB Driver
+  8. Troubleshooting
+  9. Contacting Elo Touch Solutions
+
+
+
+
+==========================================================
+1. Supported Touchmonitors and Elo Touchscreen Controllers
+==========================================================
+
+ - Elo Multi-Touch(MT) USB Controllers
+    TouchPro PCAP controllers,
+    IntelliTouch Plus/iTouch Plus 2515-07(non HID), 2521, 2515-00, 3200XX,
+    Multi Touch IR controllers
+
+ - Elo Single-Touch(ST) USB Controllers 
+    IntelliTouch(R) 2701, 2700, 2600, 2500U, 
+    CarrollTouch(R) 4501, 4500U, 4000U, 
+    Accutouch(R) 2218, 2216, 3000U,
+    Surface Capacitive 5020, 5010, 5000,
+    Accoustic Pulse Recognition(APR) Smartset 7010
+    and other Elo Smartset ST USB controllers 
+
+ - Elo Multiple touch monitors
 
 
 ======================
@@ -119,7 +174,72 @@ installation.
  # systemctl status elo.service
 
 
+Note:
+----
+From MTUSB v4.2, to run on VMWare machine, we need to use --vm option
+  edit file:        /etc/opt/elo-mt-usb/loadEloMultiTouchUSB.sh
+  add --vm option:  /etc/opt/elo-mt-usb/elomtusbd --mtdigitizer --vm
 
+
+
+Step III: [Linux distributions with sysvinit or Upstart or older init system]
+---------
+
+Install a script to invoke Elo service on older init systems (non systemd) at 
+system startup. 
+
+Redhat, Fedora, Mandrake, Slackware, Mint, Debian and Ubuntu systems:
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Add the following line at the end of daemon configuration script in 
+"/etc/rc.local" file.
+
+[ rc.local file might also be at location /etc/rc.d/rc.local. Use the
+"# find /etc -name rc.local" command to locate the rc.local file.]
+
+
+  /etc/opt/elo-mt-usb/loadEloMultiTouchUSB.sh
+
+
+Update:
+  - For Ubuntu v18.04.x LTS or later, if there is no rc.local file, we need to 
+    create it by following steps:
+
+      1. Create rc.local file under /etc folder, and enter following texts.
+
+         #!/bin/sh -e
+
+         /etc/opt/elo-mt-usb/loadEloMultiTouchUSB.sh  
+         exit 0
+
+      2. Save the file
+      3. Change the file to execable mode by following command:
+         # chmod 755 rc.local
+
+  - For RedHat and its family OS,due to OS security permission setting, you can disable the SELinux by editing the /etc/selinux/config:
+
+     # This file controls the state of SELinux on the system.
+   	 # SELINUX= can take one of these three values:
+   	 # enforcing - SELinux security policy is enforced.
+   	 # permissive - SELinux prints warnings instead of enforcing.
+   	 # disabled - No SELinux policy is loaded.
+   	 SELINUX=disabled
+         # SELINUXTYPE= can take one of these three values:
+         # targeted - Targeted processes are protected
+         # minimum -Modification of targeted policy. Only selected processes are protected.
+         # mls - Multi Level Security protection.
+         SELINUXTYPE=targeted
+
+
+
+SUSE Systems:
+- - - - - - -
+
+Add the following line at the end of the configuration script in
+"/etc/init.d/boot.local" file.
+
+
+  /etc/opt/elo-mt-usb/loadEloMultiTouchUSB.sh
 
 
 
