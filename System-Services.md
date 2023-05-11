@@ -83,6 +83,7 @@ The solution (or rather workaround..) is to run pulseaudio as a system-wide daem
 
 Here's the content for the pulseaudio-system.service file:
 
+```
 [Unit]
 Description=PulseAudio workaround
 After=network.target
@@ -100,6 +101,6 @@ StandardError=append:/root/pulseaudio.err
 
 [Install]
 WantedBy=multi-user.target
-
+```
 Also worth noting, that using pulseaudio this way is not recommended even by pulseaudio itself; security reasons and whatnot. So keep that in mind too if you want to use this workaround.
 
