@@ -25,5 +25,7 @@ make -C examples-api-use
 
 sudo examples-api-use/demo -D 0 --led-slowdown-gpio=2 --led-rows=32 --led-cols=64  --led-chain=5 --led-parallel=3 --led-pixel-mapper=V-mapper
 
---led-rows=64 --led-cols64 --led-slowdown-gpio=2
+cd utils/
+sudo apt-get install pkg-config libavcodec-dev libavformat-dev libswscale-dev
+make video-viewer
 ```
