@@ -20,5 +20,5 @@ sudo reboot
 cd rpi-rgb-led-matrix
 make -C examples-api-use
 
-sudo examples-api-use/demo -D 0 --led-rows=64 --led-cols=64
+sudo examples-api-use/demo -D 0 --led-rows=64 --led-cols64 --led-slowdown-gpio=2
 ```
