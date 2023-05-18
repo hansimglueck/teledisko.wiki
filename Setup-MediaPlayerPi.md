@@ -35,4 +35,26 @@ make video-viewer
 sudo apt install python3-pip python3-venv
 git clone https://github.com/hansimglueck/teledisko.git
 
-sudo nano 
+sudo nano  /etc/systemd/system/media-socket-server.service
+```
+```
+[Unit]
+Description=Media Socker Server
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /home/pi/teledisko/media-player/media_player_socket_server.py
+WorkingDirectory=/home/pi/teledisko/media-player/
+Restart=always
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
+```
+```
+sudo systemctl enable --now media-socket-server.service
+```
+
+* media-player:
+```
+sudo apt-get install libsdl2-2.0 libsdl2-mixer-2.0
