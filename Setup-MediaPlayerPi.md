@@ -29,3 +29,10 @@ cd utils/
 sudo apt-get install pkg-config libavcodec-dev libavformat-dev libswscale-dev
 make video-viewer
 ```
+
+* python-service setup:
+```
+sudo apt install python3-pip python3-venv
+git clone https://github.com/hansimglueck/teledisko.git
+
+sudo nano 
