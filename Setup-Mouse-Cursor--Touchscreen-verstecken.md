@@ -12,6 +12,13 @@ Look for the [Seat:*] section in the file, and under that section, add the follo
 `...`
 
 
+Save the file and exit (Ctrl+X, then Y to confirm, and Enter to save).
+
+Reboot your Raspberry Pi:
+
+`sudo reboot`
+
+
 
 
 
