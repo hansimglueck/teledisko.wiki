@@ -58,3 +58,7 @@ sudo systemctl enable --now media-socket-server.service
 * media-player:
 ```
 sudo apt-get install libsdl2-2.0 libsdl2-mixer-2.0
+```
+(und venv installieren)
+
+
