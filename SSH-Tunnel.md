@@ -1,5 +1,4 @@
 ```
-sudo apt-get install autossh
 sudo nano /etc/systemd/system/ssh-tunnel.service
 ```
 
@@ -9,7 +8,10 @@ Description=SSH Tunnel
 After=network.target
 
 [Service]
-ExecStart=/usr/bin/autossh -fN -o "ServerAliveInterval=30" -o "ServerAliveCountMax=99999" -R 12333:localhost:22 user@server
+User=pi
+ExecStart=/usr/bin/ssh -o "ServerAliveInterval=30" -o "ServerAliveCountMax=99999" -N -R 12333:localhost:22 homevisit@v22019058432789940.quicksrv.de
+RestartSec=5
+Restart=always
 
 [Install]
 WantedBy=multi-user.target
