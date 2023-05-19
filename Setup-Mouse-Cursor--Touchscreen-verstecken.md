@@ -1,4 +1,4 @@
-# Mouse Cursor Verstecken
+
 
 `sudo nano /etc/lightdm/lightdm.conf`
 
