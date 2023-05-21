@@ -1,7 +1,7 @@
 
 
 ### Kiosk-Modus
-... als service konfigurieren:
+... als user-service konfigurieren:
 
 ```
 nano ~/.config/systemd/user/kiosk.service
@@ -29,7 +29,7 @@ systemctl --user status kiosk.service
 
 
 ### Flask-Server
-... als service konfigurieren:
+... als user-service konfigurieren:
 
 ```
 nano ~/.config/systemd/user/teleflask-server.service
@@ -61,4 +61,27 @@ oder die Log-Nachrichten in Echtzeit sehen:
 sudo tail /var/log/syslog
 ```
 
+### fileserver
+als system-service konfigurieren:
+
+```
+sudo nano /etc/systemd/system/teleflaskfiles.service
+```
+
+```
+[Unit]
+Description=TelediscoFlaskFileServer
+After=network.target
+
+[Service]
+User=alphi
+WorkingDirectory=/home/alphi/Desktop/teledisko/flask-server/
+#ExecStart=/home/pi/teledisko/flask-server/venv/bin/python3 /home/pi/teledisko/flask-server/audio_video_capture.py
+ExecStart=/home/alphi/Desktop/teledisko/flask-server/myvenv/bin/python3 /home/alphi/Desktop/teledisko/flask-server/fon_app.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+```
 
