@@ -236,6 +236,7 @@ We will be utilizing the software called nodogsplash.
 Nodogsplash is a somewhat lightweight captive portal solution that is easily set up and highly configurable.
 
 ```
+sudo apt install git libmicrohttpd-dev build-essential
 cd ~
 git clone https://github.com/nodogsplash/nodogsplash.git
 ```
