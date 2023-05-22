@@ -38,8 +38,8 @@ nano ~/.config/systemd/user/teleflask-server.service
 ... per Systemstart starten (bzw. deaktivieren):
 
 ```
-systemctl --user enable --now teleflask.service
-systemctl --user disable --now  teleflask.service
+systemctl --user enable --now teleflask-server.service
+systemctl --user disable --now  teleflask-server.service
 ```
 
 ... im Moment starten/stoppen:
