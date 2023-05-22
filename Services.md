@@ -45,14 +45,14 @@ systemctl --user disable --now  teleflask-server.service
 ... im Moment starten/stoppen:
 
 ```
-systemctl --user start teleflask.service
-systemctl --user stop teleflask.service
+systemctl --user start teleflask-server.service
+systemctl --user stop teleflask-server.service
 ```
 
 und seinen Status anzeigen:
 
 ```
-systemctl --user status teleflask.service
+systemctl --user status teleflask-server.service
 ```
 
 oder die Log-Nachrichten in Echtzeit sehen:
@@ -65,7 +65,7 @@ sudo tail /var/log/syslog
 als system-service konfigurieren:
 
 ```
-sudo nano /etc/systemd/system/teleflaskfiles.service
+sudo nano /etc/systemd/system/teleflask-server.service
 ```
 
 ```
