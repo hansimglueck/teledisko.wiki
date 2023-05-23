@@ -1,4 +1,4 @@
-### Delte Videos
+### Sheduler for Delete Videos every hourfrom Usb-Stick 
 ... als user-service konfigurieren:
 
 ```
