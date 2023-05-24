@@ -40,7 +40,7 @@ nano ~/.config/systemd/user/teleflask-server.service
 ... als user-service konfigurieren:
 
 ```
-nano ~/.config/systemd/user/kiosk.service
+nano /home/alphi/.config/systemd/user/kiosk.service
 ```
 
 ... per Login starten (bzw. deaktivieren):
@@ -77,7 +77,7 @@ nano ~/.config/systemd/user/kiosk.service
 ... als user-service konfigurieren:
 
 ```
-nano ~/.config/systemd/user/delete_videos.services
+nano /home/alphi/.config/systemd/user/delete_videos.services
 ```
 
 ... per Login starten (bzw. deaktivieren):
