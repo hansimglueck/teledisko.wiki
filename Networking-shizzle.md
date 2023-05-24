@@ -244,6 +244,15 @@ sudo nano /etc/sudoers.d/010_pi-nopasswd
     pi ALL=(ALL) NOPASSWD: ALL
 
 
+#### on all machines set in /etc/ssh/sshd_config
+
+PubkeyAuthentication yes
+PasswordAuthentication no 
+ChallengeResponseAuthentication no
+
+
+sudo systemctl reload sshd
+
 
 ### Remote access
 
