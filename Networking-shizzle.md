@@ -227,7 +227,8 @@ sudo ufw allow OpenSSH
 sudo ufw allow SSH
 sudo ufw allow from 192.168.1.2 proto tcp to any port 5001
 
-
+sudo ufw enable
+sudo ufw status
 
 
 ### SSH connection
