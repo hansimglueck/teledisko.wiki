@@ -23,3 +23,10 @@ sudo systemctl enable --now ssh-tunnel.service
 
 vorher mit `ssh-keygen` einen schlüssel erzeugen und auf dem server hinterlegen
 und sichergehen, dass eine normale ssh-Verbindung läuft (.known-hosts)
+
+dann verbinden mit:
+```
+ssh -p12333 raspberry-user@host
+```
+
+(korrekte sensitive daten in der cloud)
