@@ -115,7 +115,7 @@ teleflaskfiles.service
 ... als user-service konfigurieren:
 
 ```
-nano ~/.config/systemd/user/teleflaskfiles.service
+nano /etc/systemd/system/teleflaskfiles.service
 ```
 
 ... per Login starten (bzw. deaktivieren):
