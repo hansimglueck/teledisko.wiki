@@ -49,7 +49,7 @@
 ```
 
 
-#### add virtual interface for internal communication on telepi42
+#### set address on telepi42
 
 `sudo vi /etc/dhcpcd.conf`
 
