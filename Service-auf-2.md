@@ -72,39 +72,39 @@ nano ~/.config/systemd/user/kiosk.service
 
 ***
 
-### Chroumium in kiosk mode starten
+### Sheduler um Video zu loeschen
 
 ... als user-service konfigurieren:
 
 ```
-nano ~/.config/systemd/user/kiosk.service
+nano ~/.config/systemd/user/delete_videos.services
 ```
 
 ... per Login starten (bzw. deaktivieren):
 
 ```
-systemctl --user enable --now kiosk.service
-systemctl --user disable --now kiosk.service
+systemctl --user enable --now delete_videos.services
+systemctl --user disable --now delete_videos.services
 ```
 
 ... im Moment starten/stoppen:
 
 ```
-systemctl --user start kiosk.service
-systemctl --user stop kiosk.service
+systemctl --user start delete_videos.services
+systemctl --user stop delete_videos.services
 ```
 
 und seinen Status anzeigen:
 
 ```
-systemctl --user status kiosk.service
+systemctl --user status delete_videos.services
 ```
 
 
 ... als user-service konfigurieren:
 
 ```
-nano ~/.config/systemd/user/kiosk.service
+nano ~/.config/systemd/user/delete_videos.services
 ```
 
 
