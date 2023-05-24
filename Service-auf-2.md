@@ -1,4 +1,4 @@
-### Touscreen App  (app.py)
+### Touscreen App  (app.py) mit Wartugs MOdus
 
 ... als user-service konfigurieren:
 
