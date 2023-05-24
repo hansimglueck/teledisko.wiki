@@ -200,6 +200,32 @@ uiraspi2 - 22, 53, 8443, ui-discovery
 telepi2 - 22, 80
 telepi42 - 22, 80
 
+sudo apt install ufw
+
+#### uiraspi2
+
+
+sudo ufw allow OpenSSH
+sudo ufw allow SSH
+sudo ufw allow DNS
+sudo ufw allow proto tcp from any to any port 8080
+ufw allow proto tcp from any to any port 8443
+
+
+#### telepi2
+
+
+sudo ufw allow OpenSSH
+sudo ufw allow SSH
+sudo ufw allow from 192.168.1.3 proto tcp to any port 5000
+
+
+#### telepi42
+
+
+sudo ufw allow OpenSSH
+sudo ufw allow SSH
+sudo ufw allow from 192.168.1.2 proto tcp to any port 5001
 
 
 
