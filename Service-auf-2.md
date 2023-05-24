@@ -1,4 +1,4 @@
-### Touscreen App  (app.py) mit Wartugs MOdus
+### Touscreen App  (app.py) 
 
 ... als user-service konfigurieren:
 
@@ -110,7 +110,7 @@ teleflaskfiles.service
 
 ***
 
-### Fon app
+### Fon app mit Wartungs Mous fon_app.py
 
 ... als user-service konfigurieren:
 
