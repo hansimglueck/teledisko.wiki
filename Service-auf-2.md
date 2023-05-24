@@ -3,7 +3,7 @@
 ... als user-service konfigurieren:
 
 ```
-nano ~/.config/systemd/user/teleflask-server.service
+nano /home/alphi/.config/systemd/user/teleflask-server.service
 ```
 
 ... per Login starten (bzw. deaktivieren):
