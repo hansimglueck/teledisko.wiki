@@ -106,7 +106,44 @@ systemctl --user status delete_videos.services
 ```
 nano ~/.config/systemd/user/delete_videos.services
 ```
+teleflaskfiles.service
 
+***
+
+### Fon app
+
+... als user-service konfigurieren:
+
+```
+nano ~/.config/systemd/user/teleflaskfiles.service
+```
+
+... per Login starten (bzw. deaktivieren):
+
+```
+systemctl --user enable --now teleflaskfiles.service
+systemctl --user disable --now teleflaskfiles.service
+```
+
+... im Moment starten/stoppen:
+
+```
+systemctl --user start teleflaskfiles.service
+systemctl --user stop teleflaskfiles.service
+```
+
+und seinen Status anzeigen:
+
+```
+systemctl --user status teleflaskfiles.service
+```
+
+
+... als user-service konfigurieren:
+
+```
+nano ~/.config/systemd/user/teleflaskfiles.service
+```
 
 
 
