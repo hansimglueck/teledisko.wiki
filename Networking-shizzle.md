@@ -220,6 +220,7 @@ network={
 sudo ufw allow OpenSSH
 sudo ufw allow SSH
 sudo ufw allow DNS
+sudo ufw allow VNC
 sudo ufw route allow in on eth0 out on wlan0
 sudo ufw allow proto tcp from any to any port 8080
 ufw allow proto tcp from any to any port 8443
